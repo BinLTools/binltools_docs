@@ -130,6 +130,22 @@
     "cloud": {
         "title": "Cloud",
         "articles": {
+            "virtualization": {
+                "title": "Virtualization",
+                "author": "BinL",
+                "tags": [
+                    "cloud",
+                    "distributed-system",
+                    "system",
+                    "kubernetes",
+                    "docker",
+                    "container",
+                    "wasm",
+                    "virtual-machine"
+                ],
+                "category": "",
+                "date": "Nov 30, 2026"
+            },
             "raft": {
                 "title": "Raft Consensus Algorithm",
                 "author": "BinL",
