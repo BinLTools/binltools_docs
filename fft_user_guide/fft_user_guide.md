@@ -1,4 +1,4 @@
-> **📌 Two guides, two jobs.** For what FFT does today and the rules behind it, see [FFT — How It Works](https://claude.ai/artifact/W7u5DM3w3YRWX7CRZ6AoDT) — always current, updated with every release. This page is the **step-by-step tutorial with screenshots**. It matches FFT **v2.10.3** (November 2026).
+> **📌 Two guides, two jobs.** For what FFT does today and the rules behind it, see [FFT — How It Works](https://claude.ai/artifact/W7u5DM3w3YRWX7CRZ6AoDT) — always current, updated with every release. This page is the **step-by-step tutorial with screenshots**. It matches FFT **v2.10.4** (November 2026).
 
 ## Introduction
 File Formatting Tool (FFT) is a Microsoft Word add-in. It formats regulatory documents for health authority submissions faster, more consistently and with fewer mistakes.
@@ -77,7 +77,7 @@ Click the gear icon in the top-right corner of the pane.
 - Heading keys **1–6** are fixed and cannot be changed.
 
 ### Version and Build Stamp
-The pane header shows `Ver. 2.10.3 · <build stamp>`. If the stamp is older than the latest announcement, Word is running a cached copy of the pane. See FAQ #1 (close Word, clear the add-in cache).
+The pane header shows `Ver. 2.10.4 · <build stamp>`. If the stamp is older than the latest announcement, Word is running a cached copy of the pane. See FAQ #1 (close Word, clear the add-in cache).
 
 ### Running Bar and Result Messages
 Every button shows a blue **running…** bar while it works and ends with a result message — even when there was nothing to do (for example "no highlighted text found"). Green success messages disappear after 3 seconds. When a message names the **FFT Script page**, the words are a link (v2.10.3): click it and the page opens on the script the message is about. Such a message stays at least 10 seconds, and no message disappears while your pointer is on it. Detailed results (for example the list of words 2.5 changed) stay under the button.
@@ -263,7 +263,7 @@ Format the whole document without touching the mouse.
 Three principles:
 - One key = one style.
 - One paragraph at a time. Tables and figures are skipped.
-- Keys work only while the pill is green **Shortcut On** and only on the selected paragraph.
+- Keys work only while the pill is green **Shortcut On**. A key formats the selected paragraph, or — since v2.10.4 — the paragraph the cursor is in.
 
 ![12](/fft_user_guide/images/12.png) ![13](/fft_user_guide/images/13.png)
 
@@ -278,7 +278,7 @@ Click the pill so it shows green **Shortcut On**. Click once inside the pane if 
 ![13](/fft_user_guide/images/13.png)
 
 #### 3. Navigate to the paragraph ####
-Press **N**. FFT selects the paragraph under the cursor.
+Press **N**. FFT selects the paragraph under the cursor. Since v2.10.4 this step is optional: a style key pressed with the cursor in a paragraph selects that paragraph by itself. An empty paragraph is left alone ("No text in this paragraph").
 
 ![22](/fft_user_guide/images/22.png)
 
@@ -320,6 +320,7 @@ Press **→**. Repeat steps 4 and 5 to the end of the document.
 - If a style is missing from the document, FFT imports it when you press the key (brief "importing…" notice). No fresh document needed.
 - Heading indents still wrong? See FAQ #2.
 - Heading style applied but no number (no "2.7.2", "2.7.2.1")? Since v2.6.8 the key rebuilds the heading list itself and reports "Heading list rebuilt — N heading(s) numbered". Since v2.10.2 the same holds for General documents (a protocol as regular_1, an ICF as regular_1.0): Step 1 says "Heading list: linked" or "dropped", and the first heading key rebuilds it. If it still happens, see FAQ #12.
+- One heading key and all the OTHER headings lost their number? Fixed in v2.10.4. On an older build: press **Ctrl+Z** at once and do not save. See FAQ #16.
 
 ### 2.2 Table Cells
 Tables are skipped by the paragraph walk. They are formatted here — a whole table in one click, or a block of cells by rectangle.
@@ -645,6 +646,7 @@ Japanese translations of the EU SmPC, US PI or NMPA label are filed under JP Mod
 - **The arrow keys stop inside a table**: fixed in v2.8.6 — a table is crossed in one step whatever its size. If it still happens, click the paragraph after the table and go on.
 
 ## Version History
+- **v2.10.4** (Nov 30, 2026) — Heading keys keep the other headings' numbers. On some files (headings numbered by a script, not by the keys) the first heading key of a Word session took the number off every other heading. Now the key leaves a correct number list alone, and if a heading does lose its number the key puts it back and tells you ("Heading numbers kept — N heading(s) pinned to the list"). Also: a style key pressed with only the cursor in a paragraph formats that paragraph — no need to select it first; an empty paragraph is left alone. Step 1 **Submit** with no module chosen no longer clears the module.
 - **v2.10.3** (Nov 30, 2026) — The FFT Script page from the pane: every message that names the FFT Script page carries a link to it (it opens on the right script and region), the Step 1 result lines too, and Settings → About has an **FFT Script** button. A message with the link stays at least 10 seconds; no message disappears while the pointer is on it.
 - **v2.10.2** (Nov 30, 2026) — Heading numbers on General documents (protocol, ICF). When a source brings many lists of its own, Word cuts the link between the FFT Heading styles and their number list at Step 1, and the heading keys numbered nothing. Step 1 now reports "Heading list: linked" or "dropped"; the first heading key rebuilds the list and numbers the headings already tagged; the FFT Script page's **Heading list repair** accepts `regular_1`, `regular_1.0` and `SOP` and restores the link inside the file. A document whose list survived is not touched.
 - **v2.10.1** (Nov 24, 2026) — Key **E** (Table Note) keeps the list a note is on: numbered notes under a table ("1. …", "2. …") and bulleted ones keep their numbers and bullets when tagged. To start a table's notes at 1 again, right-click the first note → Restart at 1; to take a note off its list, use Word's numbering button.
