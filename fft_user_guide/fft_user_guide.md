@@ -1,4 +1,4 @@
-> **📌 Two guides, two jobs.** For what FFT does today and the rules behind it, see [FFT — How It Works](https://claude.ai/artifact/W7u5DM3w3YRWX7CRZ6AoDT) — always current, updated with every release. This page is the **step-by-step tutorial with screenshots**. It matches FFT **v2.9.0** (November 2026).
+> **📌 Two guides, two jobs.** For what FFT does today and the rules behind it, see [FFT — How It Works](https://claude.ai/artifact/W7u5DM3w3YRWX7CRZ6AoDT) — always current, updated with every release. This page is the **step-by-step tutorial with screenshots**. It matches FFT **v2.10.4** (November 2026).
 
 ## Introduction
 File Formatting Tool (FFT) is a Microsoft Word add-in. It formats regulatory documents for health authority submissions faster, more consistently and with fewer mistakes.
@@ -68,7 +68,8 @@ The pill at the top of the pane shows whether the style keys are active. It has 
 
 Click the gear icon in the top-right corner of the pane.
 
-- **About** — version number, **Sign out** and a **Documentation** button (opens the guide list on binltools.com: install guide, this user guide, FAQ).
+- **About** — version number, **Sign out**, a **Documentation** button (opens the guide list on binltools.com: install guide, this user guide, FAQ) and an **FFT Script** button (v2.10.3: opens the FFT Script page in your browser, on the region chosen in Step 1).
+- **Speed (beta)** — **Fast 2.5 text rules** (v2.10.0): runs the six text rules of 2.5 in batches. Same edits, fewer waits. Off unless you switch it on; click **Save**.
 - **Notifications** — how long messages stay on screen (seconds), and whether to show success / warning / error messages.
 - **Shortcuts** — click a key box, press the new key, then **Save**. **Reset to Defaults** restores the original keys. See 2.1 for the default keys.
 
@@ -76,10 +77,10 @@ Click the gear icon in the top-right corner of the pane.
 - Heading keys **1–6** are fixed and cannot be changed.
 
 ### Version and Build Stamp
-The pane header shows `Ver. 2.9.1 · <build stamp>`. If the stamp is older than the latest announcement, Word is running a cached copy of the pane. See FAQ #1 (close Word, clear the add-in cache).
+The pane header shows `Ver. 2.10.4 · <build stamp>`. If the stamp is older than the latest announcement, Word is running a cached copy of the pane. See FAQ #1 (close Word, clear the add-in cache).
 
 ### Running Bar and Result Messages
-Every button shows a blue **running…** bar while it works and ends with a result message — even when there was nothing to do (for example "no highlighted text found"). Green success messages disappear after 3 seconds. Detailed results (for example the list of words 2.5 changed) stay under the button.
+Every button shows a blue **running…** bar while it works and ends with a result message — even when there was nothing to do (for example "no highlighted text found"). Green success messages disappear after 3 seconds. When a message names the **FFT Script page**, the words are a link (v2.10.3): click it and the page opens on the script the message is about. Such a message stays at least 10 seconds, and no message disappears while your pointer is on it. Detailed results (for example the list of words 2.5 changed) stay under the button.
 
 ![36](/fft_user_guide/images/36.png) ![49](/fft_user_guide/images/49.png)
 
@@ -236,7 +237,7 @@ Each style has a button and a key (shown in grey on the button). Both do the sam
 | A | Appendix Heading | Same look as NoNum Heading, no number, listed in the TOC (US/EU at level 1; JP at the module title's level — use it for 略語及び略号一覧). Older document? Re-run Step 1 first |
 | 6 | NoNum Heading | Heading without a number, never in the TOC (all regions since v2.6.4) |
 | T | Table Title | Table caption — inserts the prefix and auto-number |
-| E | Table Note | Note line under a table |
+| E | Table Note | Note line under a table. A numbered or bulleted note keeps its number (v2.10.1) |
 | F | Figure Title | Figure caption — inserts the prefix and auto-number |
 | B / H / U | Bulletpoint1 / 2 / 3 | Bullet lists (• → o → ▪) |
 | V / G / Y | Numbering1 / 2 / 3 | Numbered lists (US: 1. → a. → i. · JP: （1） → 1） → a)). A marker typed in the text ("(1) ", "1. ") is removed. To start a section at 1: tag the whole list, right-click its first item → Restart at 1 |
@@ -262,7 +263,7 @@ Format the whole document without touching the mouse.
 Three principles:
 - One key = one style.
 - One paragraph at a time. Tables and figures are skipped.
-- Keys work only while the pill is green **Shortcut On** and only on the selected paragraph.
+- Keys work only while the pill is green **Shortcut On**. A key formats the selected paragraph, or — since v2.10.4 — the paragraph the cursor is in.
 
 ![12](/fft_user_guide/images/12.png) ![13](/fft_user_guide/images/13.png)
 
@@ -277,7 +278,7 @@ Click the pill so it shows green **Shortcut On**. Click once inside the pane if 
 ![13](/fft_user_guide/images/13.png)
 
 #### 3. Navigate to the paragraph ####
-Press **N**. FFT selects the paragraph under the cursor.
+Press **N**. FFT selects the paragraph under the cursor. Since v2.10.4 this step is optional: a style key pressed with the cursor in a paragraph selects that paragraph by itself. An empty paragraph is left alone ("No text in this paragraph").
 
 ![22](/fft_user_guide/images/22.png)
 
@@ -304,8 +305,10 @@ Press **→**. Repeat steps 4 and 5 to the end of the document.
 | USPI / SmPC | Table 1: |
 | General / SOP | Table 1 |
 | JP | 表 2.5-1. |
+| Module 2.7.6, US and JP (v2.9.2) | Table 2.7.6.5-1 / 表 2.7.6.5-1. — numbered per study |
 
 - Inserting a caption in the middle of the document renumbers the ones after it.
+- **Module 2.7.6 numbers per study (v2.9.2).** In the synopses of individual studies every study counts its own tables and figures: 表 2.7.6.5-1, 表 2.7.6.5-2 … then 表 2.7.6.6-1. Tag the study headings first (2.7.6.1, 2.7.6.2 … with key **2**), then press **T** / **F** on the captions: FFT takes the study number from the nearest numbered heading above the caption. A caption added before a study's first table becomes -1 and the others move up. If two captions of one study both read "-1", press **T** on either one. With no study heading above the caption the number is 表 2.7.6-n and the pane tells you: add the heading, press the key again. Give every caption its own paragraph directly above its table, and do not copy a caption's number from another caption — press the key.
 - Table captions go above the table, figure captions below the figure.
 - Bold, indents, list numbers and font colour inherited from the surrounding text are removed when the key is pressed (a caption typed after a blue link no longer stays blue).
 - **Typed prefix:** if the title already starts with its own label — "表 2.4-4：", "Table 2.4-4:", or a plain "表 2：" / "Table 1:" without a module number — the typed prefix is removed for you, whatever number it carries (v2.1.12, plain labels v2.6.3). The live number is the one FFT inserts; it moves when a caption is added before it. When the typed number was different, the toast says so ("Typed 図 2.6.2-1 removed — now numbered 2"): check the mentions of that figure in the text, 3.3 links them to the new number.
@@ -316,7 +319,8 @@ Press **→**. Repeat steps 4 and 5 to the end of the document.
 - The paragraph still carries direct formatting from its source (common in translated text). Click in it and press **Ctrl + Space** in the document.
 - If a style is missing from the document, FFT imports it when you press the key (brief "importing…" notice). No fresh document needed.
 - Heading indents still wrong? See FAQ #2.
-- Heading style applied but no number (no "2.7.2", "2.7.2.1")? Since v2.6.8 the key rebuilds the heading list itself and reports "Heading list rebuilt — N heading(s) numbered". If it still happens, see FAQ #12.
+- Heading style applied but no number (no "2.7.2", "2.7.2.1")? Since v2.6.8 the key rebuilds the heading list itself and reports "Heading list rebuilt — N heading(s) numbered". Since v2.10.2 the same holds for General documents (a protocol as regular_1, an ICF as regular_1.0): Step 1 says "Heading list: linked" or "dropped", and the first heading key rebuilds it. If it still happens, see FAQ #12.
+- One heading key and all the OTHER headings lost their number? Fixed in v2.10.4. On an older build: press **Ctrl+Z** at once and do not save. See FAQ #16.
 
 ### 2.2 Table Cells
 Tables are skipped by the paragraph walk. They are formatted here — a whole table in one click, or a block of cells by rectangle.
@@ -417,6 +421,8 @@ Translated text often keeps Chinese fonts (DengXian, SimSun, YaHei, 游明朝…
 
 One click fixes scientific typography in the whole document. **Run it after 2.2 and before 3.3.**
 
+The result list ends with the time it took and its slowest steps (v2.10.0), for example "Time: 95 s · slowest: subscripts 40 s, table colour 22 s". If 2.5 feels slow on a large file, send us that line.
+
 Every region:
 - *in vivo*, *in vitro*, *ex vivo*, *in situ*, *in silico*, *de novo* → italic
 - EC50, T1/2, Cmax, Vd, KD, AUC0-168h, MRT0-last, AUC0→∞ → subscripts
@@ -493,6 +499,7 @@ Turns typed mentions in the body text into live links:
 - Unclear cases (no matching caption, two entries for the same author and year, no matching heading) are left as typed and named in the result message — "3 mention(s) not linked, check by hand: Table 2.7.4-9 (no caption); Smith 2020 (two entries)".
 - "No reference bookmarks in the document" in the result means 3.2 was not run on this file (or did not take): run 3.2, then Link Mentions again.
 - Reference entries never cited in the text are counted — a quick way to find a spelling mismatch.
+- **A link stays with its table (v2.9.3).** Add a table or figure in the middle of the document and run 3.3 again: the links made earlier still point at the tables they were made for, and show the new numbers after **Update All Fields**. Pressing **T** / **F** again on a caption keeps the links to it. (Before v2.9.3 a second run could move earlier links to the wrong table: in a document where tables were added after 3.3 had been run, check the table and figure mentions once.)
 - Body text only: never tables, captions, the TOC or the reference list. Changes are tracked.
 
 Manual equivalents in Word: Insert → Cross-reference → Table / Figure → Only label and number; Insert → Link → Place in this document → the Author_Year bookmark.
@@ -543,7 +550,18 @@ One click builds the **Table of Contents**, **List of Tables** and **List of Fig
 💡 Tips:
 - **Do not right-click → Update Field on the TOC.** Word rebuilds it in its default look. Delete the three lists and click **Add TOC** again instead.
 
-Once Step 3 is complete the document is ready for final QC and submission export (eCTD / PDF).
+### 3.5 Check and Finish
+The last step before a file leaves your desk (v2.10.0). Save the document, click **Open Script Page**: the FFT Script page opens on the **Document check** card for your region. Drop the saved file and click **Run**.
+
+- **Nothing in the file changes.** You get a report on the page and a copy as a text file.
+- **Errors** must be fixed: a caption number used twice, a caption series that does not run 1, 2, 3, a caption typed inside another paragraph, a link whose target is gone, "Error! Reference source not found", a broken field, a footnote without its mark.
+- **Warnings** are for you to look at: the 目次 or a list out of date, comments, tracked changes or highlights still in the file, paragraphs not on an FFT style, a caption away from its table, a table inside a table. JP: the 38-line grid, "MS Mincho" font names, leftover Chinese fonts.
+- **File before formatting** (optional): add the file as it was before FFT and the body text, every table cell, the pictures and the footnotes are compared. Typography edits of 2.5 show up there, as they should; anything else should not.
+- Places are named by section heading and the paragraph's first words: search for the words in Word (Ctrl+F).
+- Fix, save, run the check again. JP: run **Page grid & tables** first, then the check.
+- What it cannot see: whether a link points at the RIGHT table, and anything a reader must judge.
+
+Once the check is clean the document is ready for final QC and submission export (eCTD / PDF).
 
 ## Region Quick Reference
 
@@ -628,6 +646,13 @@ Japanese translations of the EU SmPC, US PI or NMPA label are filed under JP Mod
 - **The arrow keys stop inside a table**: fixed in v2.8.6 — a table is crossed in one step whatever its size. If it still happens, click the paragraph after the table and go on.
 
 ## Version History
+- **v2.10.4** (Nov 30, 2026) — Heading keys keep the other headings' numbers. On some files (headings numbered by a script, not by the keys) the first heading key of a Word session took the number off every other heading. Now the key leaves a correct number list alone, and if a heading does lose its number the key puts it back and tells you ("Heading numbers kept — N heading(s) pinned to the list"). Also: a style key pressed with only the cursor in a paragraph formats that paragraph — no need to select it first; an empty paragraph is left alone. Step 1 **Submit** with no module chosen no longer clears the module.
+- **v2.10.3** (Nov 30, 2026) — The FFT Script page from the pane: every message that names the FFT Script page carries a link to it (it opens on the right script and region), the Step 1 result lines too, and Settings → About has an **FFT Script** button. A message with the link stays at least 10 seconds; no message disappears while the pointer is on it.
+- **v2.10.2** (Nov 30, 2026) — Heading numbers on General documents (protocol, ICF). When a source brings many lists of its own, Word cuts the link between the FFT Heading styles and their number list at Step 1, and the heading keys numbered nothing. Step 1 now reports "Heading list: linked" or "dropped"; the first heading key rebuilds the list and numbers the headings already tagged; the FFT Script page's **Heading list repair** accepts `regular_1`, `regular_1.0` and `SOP` and restores the link inside the file. A document whose list survived is not touched.
+- **v2.10.1** (Nov 24, 2026) — Key **E** (Table Note) keeps the list a note is on: numbered notes under a table ("1. …", "2. …") and bulleted ones keep their numbers and bullets when tagged. To start a table's notes at 1 again, right-click the first note → Restart at 1; to take a note off its list, use Word's numbering button.
+- **v2.10.0** (Nov 24, 2026) — **Document check**: a new card on the FFT Script page for US, EU and JP, and a closing step **3.5 Check and Finish** in the pane that opens it. It reads a finished file, changes nothing, and reports errors, warnings and what passed (captions, links, 目次 and lists, leftovers, FFT styles, tables; JP grid and fonts), with an optional comparison against the file before formatting. 2.5 Scientific Typography now ends its result with the time it took and its slowest steps. Settings → Speed (beta): **Fast 2.5 text rules**, the same edits in batches, off by default.
+- **v2.9.3** (Nov 24, 2026) — Links to tables and figures stay with their table. Each caption keeps one hidden anchor for its links; adding a table and running 3.3 again no longer moves the earlier links to another table, and pressing T / F again on a caption no longer breaks the links to it ("Error! Reference source not found"). The steps are unchanged: 3.2 Bookmarks, then 3.3. 2.7.5 Literature References added to the US module list.
+- **v2.9.2** (Nov 24, 2026) — Captions in Module 2.7.6 number per study, as the partner's 2.7.6 template: 表 2.7.6.5-1, 表 2.7.6.5-2 … 表 2.7.6.6-1 (US: Table 2.7.6.5-1). The T / F keys take the study number from the nearest numbered heading above the caption; each study starts at 1, and every caption key re-checks the whole document so a caption added before a study's first table takes number 1 (a file with two "-1" captions is healed by pressing the key on either). Step 1 on a US-formatted 2.7.6 rebuilds the captions the same way. Module 2.7.6 is now in the US module list. Other modules are unchanged.
 - **v2.9.1** (Nov 17, 2026) — One citation form for Japanese section references (partner comment on the 2.7.3, Nov 12; RA decision Nov 17). Link Sections writes every reference to a numbered section as "M" + the full number — M2.7.3.4.1, M2.7.2.3.2.3.1 — without brackets; a typed "M2.7.2の3.2.3.1項" becomes M2.7.2.3.2.3.1 and "2.7.3.4.1項" becomes M2.7.3.4.1 (tracked); a section of the open document gets its "M" and the live link; "M2.6の2.6.2項" collapses to M2.6.2. Brackets already in a file are left until the partner decides. Same rules in the Script page's Japanese pass.
 - **v2.9.0** (Nov 17, 2026) — Japanese headings and 目次 follow the partner's own template (their 2.7.6, received Nov 16). **Heading levels**: a heading's level in Word is now the number of parts in its number — "2.5" is level 2, "2.6.3" level 3, "2.6.3.1" level 4 — as in the partner's template, so a 目次 built or updated anywhere (FFT, Word's own update, the partner's Word) gives the same picture. The style names are unchanged: FFT JP Heading 1 is still the module title, key 1. Step 1 writes the levels, the hanging indents and the 6 pt spacing from level 6 for the module you chose. **目次 with six levels** (the partner asked for "6 levels" on Nov 12): the field lists down to the sixth part (2.5.1.1.1.1, 2.6.3.1.1.1); six entry styles with the partner's indents and 6 mm right indent; the 目次 / 表一覧 / 図一覧 titles at level 1, flush left; 略語一覧 at the module title's level. **Two faults of the 目次 key fixed**: on a Japanese-language Word the entries are called 「目次 2」 and FFT, matching the English name, left them unstyled and then restyled them as one block (the partner's 2.6.3 / 2.6.5 / 2.6.7); entries are now recognised by Word's built-in style identity. The two blank paragraphs the key inserts took the heading style of the paragraph under the cursor and appeared as "2.6.3 1" entries; they are body text now. A contents field already in the document is named in the result (it is not removed). **Table styles 10.5 pt** as the partner's; the Script page option for one size on all tables stays. **Page grid & tables script**: row 11 above — levels, indents, 目次 styles and settings on any file, so earlier deliveries can be brought to the new set-up by the script alone. Older documents: re-run Step 1, delete the 目次, add it again (or run the script and update the 目次 in Word).
 - **v2.8.13** (Nov 12, 2026) — FFT Script page. Every script card now lists what changes in the file, one line per change (page grid, tables, fonts, headings), in place of a paragraph, each with one example; the *Label page → M2.4* card is gone (it served the label files only; the tool team runs it on request). **Heading list repair**: the Module title fills in from the module number — the same title the pane writes into the page header (JP: the MHLW title, 2.7.4 → 臨床的安全性; US: 2.7.4 → Summary of Clinical Safety); edit it or clear it to add none. The title is inserted only when the file has no title line: a file that already starts with its Heading 1 is left as it is (before, a title typed in the box was added a second time). JP page header for 2.3.S / 2.3.P / 2.3.A / 2.3.R: now 原薬 / 製剤 / その他 / 各極の要求資料 as the MHLW notification heads them (the module title 品質に関する概括資料 is no longer repeated) — re-run Step 1 on such a file to update its header. **Label format** no longer paints cyan on the paragraphs it cannot place: they are listed in the log on the Script page, nothing in the file is marked (FFT never highlights original content). No other change in the pane.
