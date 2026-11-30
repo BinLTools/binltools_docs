@@ -98,3 +98,9 @@ If the pane (Step 1, 2.4, 3.1) or Word itself is slow on a file with many figure
    - Why it happened: a heading gets its number from a number list. Some files hold their headings on that list only through the heading *style* (files formatted or repaired by a script). The first heading key of a Word session rewrote the list, and Word then cut the link between the styles and the list — so every heading lost its number at once. Files formatted with the FFT keys were not affected.
    - Since v2.10.4 the key does not rewrite a list that is already correct. If a heading still loses its number, the key puts it back and shows "Heading numbers kept — N heading(s) pinned to the list".
    - Always set headings with the FFT keys **1–5**, not from Word's Styles gallery: on some files a heading applied from the gallery gets no number.
+
+#### 17. The pane says "Step 1 first" or "still working". ####
+   - **"Step 1 first"** (since v2.10.5): the pane was just opened and does not know the module yet. Choose the module and click **Submit**. If the file is already formatted, switch **Load Template** off first — Submit then changes nothing in the file.
+   - **"FFT is still working…"**: the key before this one has not finished. Wait a moment and press again. Keys run one at a time, in the order you press them.
+   - **"… running… Please wait until it has finished."**: a section (for example 2.5 or 3.3) is still running. Keys and other buttons wait until it is done.
+   - If the pane stays busy for a long time with nothing happening in Word, check whether Word is showing a dialog box behind the window. If nothing helps, close the pane and open it again.
