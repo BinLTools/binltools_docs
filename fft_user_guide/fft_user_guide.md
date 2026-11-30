@@ -1,4 +1,4 @@
-> **📌 Two guides, two jobs.** For what FFT does today and the rules behind it, see [FFT — How It Works](https://claude.ai/artifact/W7u5DM3w3YRWX7CRZ6AoDT) — always current, updated with every release. This page is the **step-by-step tutorial with screenshots**. It matches FFT **v2.10.1** (November 2026).
+> **📌 Two guides, two jobs.** For what FFT does today and the rules behind it, see [FFT — How It Works](https://claude.ai/artifact/W7u5DM3w3YRWX7CRZ6AoDT) — always current, updated with every release. This page is the **step-by-step tutorial with screenshots**. It matches FFT **v2.10.2** (November 2026).
 
 ## Introduction
 File Formatting Tool (FFT) is a Microsoft Word add-in. It formats regulatory documents for health authority submissions faster, more consistently and with fewer mistakes.
@@ -77,7 +77,7 @@ Click the gear icon in the top-right corner of the pane.
 - Heading keys **1–6** are fixed and cannot be changed.
 
 ### Version and Build Stamp
-The pane header shows `Ver. 2.10.1 · <build stamp>`. If the stamp is older than the latest announcement, Word is running a cached copy of the pane. See FAQ #1 (close Word, clear the add-in cache).
+The pane header shows `Ver. 2.10.2 · <build stamp>`. If the stamp is older than the latest announcement, Word is running a cached copy of the pane. See FAQ #1 (close Word, clear the add-in cache).
 
 ### Running Bar and Result Messages
 Every button shows a blue **running…** bar while it works and ends with a result message — even when there was nothing to do (for example "no highlighted text found"). Green success messages disappear after 3 seconds. Detailed results (for example the list of words 2.5 changed) stay under the button.
@@ -319,7 +319,7 @@ Press **→**. Repeat steps 4 and 5 to the end of the document.
 - The paragraph still carries direct formatting from its source (common in translated text). Click in it and press **Ctrl + Space** in the document.
 - If a style is missing from the document, FFT imports it when you press the key (brief "importing…" notice). No fresh document needed.
 - Heading indents still wrong? See FAQ #2.
-- Heading style applied but no number (no "2.7.2", "2.7.2.1")? Since v2.6.8 the key rebuilds the heading list itself and reports "Heading list rebuilt — N heading(s) numbered". If it still happens, see FAQ #12.
+- Heading style applied but no number (no "2.7.2", "2.7.2.1")? Since v2.6.8 the key rebuilds the heading list itself and reports "Heading list rebuilt — N heading(s) numbered". Since v2.10.2 the same holds for General documents (a protocol as regular_1, an ICF as regular_1.0): Step 1 says "Heading list: linked" or "dropped", and the first heading key rebuilds it. If it still happens, see FAQ #12.
 
 ### 2.2 Table Cells
 Tables are skipped by the paragraph walk. They are formatted here — a whole table in one click, or a block of cells by rectangle.
@@ -645,6 +645,7 @@ Japanese translations of the EU SmPC, US PI or NMPA label are filed under JP Mod
 - **The arrow keys stop inside a table**: fixed in v2.8.6 — a table is crossed in one step whatever its size. If it still happens, click the paragraph after the table and go on.
 
 ## Version History
+- **v2.10.2** (Nov 30, 2026) — Heading numbers on General documents (protocol, ICF). When a source brings many lists of its own, Word cuts the link between the FFT Heading styles and their number list at Step 1, and the heading keys numbered nothing. Step 1 now reports "Heading list: linked" or "dropped"; the first heading key rebuilds the list and numbers the headings already tagged; the FFT Script page's **Heading list repair** accepts `regular_1`, `regular_1.0` and `SOP` and restores the link inside the file. A document whose list survived is not touched.
 - **v2.10.1** (Nov 24, 2026) — Key **E** (Table Note) keeps the list a note is on: numbered notes under a table ("1. …", "2. …") and bulleted ones keep their numbers and bullets when tagged. To start a table's notes at 1 again, right-click the first note → Restart at 1; to take a note off its list, use Word's numbering button.
 - **v2.10.0** (Nov 24, 2026) — **Document check**: a new card on the FFT Script page for US, EU and JP, and a closing step **3.5 Check and Finish** in the pane that opens it. It reads a finished file, changes nothing, and reports errors, warnings and what passed (captions, links, 目次 and lists, leftovers, FFT styles, tables; JP grid and fonts), with an optional comparison against the file before formatting. 2.5 Scientific Typography now ends its result with the time it took and its slowest steps. Settings → Speed (beta): **Fast 2.5 text rules**, the same edits in batches, off by default.
 - **v2.9.3** (Nov 24, 2026) — Links to tables and figures stay with their table. Each caption keeps one hidden anchor for its links; adding a table and running 3.3 again no longer moves the earlier links to another table, and pressing T / F again on a caption no longer breaks the links to it ("Error! Reference source not found"). The steps are unchanged: 3.2 Bookmarks, then 3.3. 2.7.5 Literature References added to the US module list.
