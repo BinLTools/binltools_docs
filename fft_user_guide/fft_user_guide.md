@@ -1,4 +1,4 @@
-> **📌 Two guides, two jobs.** For what FFT does today and the rules behind it, see [FFT — How It Works](https://claude.ai/artifact/W7u5DM3w3YRWX7CRZ6AoDT) — always current, updated with every release. This page is the **step-by-step tutorial with screenshots**. It matches FFT **v2.10.2** (November 2026).
+> **📌 Two guides, two jobs.** For what FFT does today and the rules behind it, see [FFT — How It Works](https://claude.ai/artifact/W7u5DM3w3YRWX7CRZ6AoDT) — always current, updated with every release. This page is the **step-by-step tutorial with screenshots**. It matches FFT **v2.10.3** (November 2026).
 
 ## Introduction
 File Formatting Tool (FFT) is a Microsoft Word add-in. It formats regulatory documents for health authority submissions faster, more consistently and with fewer mistakes.
@@ -68,7 +68,7 @@ The pill at the top of the pane shows whether the style keys are active. It has 
 
 Click the gear icon in the top-right corner of the pane.
 
-- **About** — version number, **Sign out** and a **Documentation** button (opens the guide list on binltools.com: install guide, this user guide, FAQ).
+- **About** — version number, **Sign out**, a **Documentation** button (opens the guide list on binltools.com: install guide, this user guide, FAQ) and an **FFT Script** button (v2.10.3: opens the FFT Script page in your browser, on the region chosen in Step 1).
 - **Speed (beta)** — **Fast 2.5 text rules** (v2.10.0): runs the six text rules of 2.5 in batches. Same edits, fewer waits. Off unless you switch it on; click **Save**.
 - **Notifications** — how long messages stay on screen (seconds), and whether to show success / warning / error messages.
 - **Shortcuts** — click a key box, press the new key, then **Save**. **Reset to Defaults** restores the original keys. See 2.1 for the default keys.
@@ -77,10 +77,10 @@ Click the gear icon in the top-right corner of the pane.
 - Heading keys **1–6** are fixed and cannot be changed.
 
 ### Version and Build Stamp
-The pane header shows `Ver. 2.10.2 · <build stamp>`. If the stamp is older than the latest announcement, Word is running a cached copy of the pane. See FAQ #1 (close Word, clear the add-in cache).
+The pane header shows `Ver. 2.10.3 · <build stamp>`. If the stamp is older than the latest announcement, Word is running a cached copy of the pane. See FAQ #1 (close Word, clear the add-in cache).
 
 ### Running Bar and Result Messages
-Every button shows a blue **running…** bar while it works and ends with a result message — even when there was nothing to do (for example "no highlighted text found"). Green success messages disappear after 3 seconds. Detailed results (for example the list of words 2.5 changed) stay under the button.
+Every button shows a blue **running…** bar while it works and ends with a result message — even when there was nothing to do (for example "no highlighted text found"). Green success messages disappear after 3 seconds. When a message names the **FFT Script page**, the words are a link (v2.10.3): click it and the page opens on the script the message is about. Such a message stays at least 10 seconds, and no message disappears while your pointer is on it. Detailed results (for example the list of words 2.5 changed) stay under the button.
 
 ![36](/fft_user_guide/images/36.png) ![49](/fft_user_guide/images/49.png)
 
@@ -645,6 +645,7 @@ Japanese translations of the EU SmPC, US PI or NMPA label are filed under JP Mod
 - **The arrow keys stop inside a table**: fixed in v2.8.6 — a table is crossed in one step whatever its size. If it still happens, click the paragraph after the table and go on.
 
 ## Version History
+- **v2.10.3** (Nov 30, 2026) — The FFT Script page from the pane: every message that names the FFT Script page carries a link to it (it opens on the right script and region), the Step 1 result lines too, and Settings → About has an **FFT Script** button. A message with the link stays at least 10 seconds; no message disappears while the pointer is on it.
 - **v2.10.2** (Nov 30, 2026) — Heading numbers on General documents (protocol, ICF). When a source brings many lists of its own, Word cuts the link between the FFT Heading styles and their number list at Step 1, and the heading keys numbered nothing. Step 1 now reports "Heading list: linked" or "dropped"; the first heading key rebuilds the list and numbers the headings already tagged; the FFT Script page's **Heading list repair** accepts `regular_1`, `regular_1.0` and `SOP` and restores the link inside the file. A document whose list survived is not touched.
 - **v2.10.1** (Nov 24, 2026) — Key **E** (Table Note) keeps the list a note is on: numbered notes under a table ("1. …", "2. …") and bulleted ones keep their numbers and bullets when tagged. To start a table's notes at 1 again, right-click the first note → Restart at 1; to take a note off its list, use Word's numbering button.
 - **v2.10.0** (Nov 24, 2026) — **Document check**: a new card on the FFT Script page for US, EU and JP, and a closing step **3.5 Check and Finish** in the pane that opens it. It reads a finished file, changes nothing, and reports errors, warnings and what passed (captions, links, 目次 and lists, leftovers, FFT styles, tables; JP grid and fonts), with an optional comparison against the file before formatting. 2.5 Scientific Typography now ends its result with the time it took and its slowest steps. Settings → Speed (beta): **Fast 2.5 text rules**, the same edits in batches, off by default.
