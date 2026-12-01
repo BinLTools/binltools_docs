@@ -1,4 +1,4 @@
-> **📌 Two guides, two jobs.** For what FFT does today and the rules behind it, see [FFT — How It Works](https://claude.ai/artifact/W7u5DM3w3YRWX7CRZ6AoDT) — always current, updated with every release. This page is the **step-by-step tutorial with screenshots**. It matches FFT **v2.10.7** (November 2026).
+> **📌 Two guides, two jobs.** For what FFT does today and the rules behind it, see [FFT — How It Works](https://claude.ai/artifact/W7u5DM3w3YRWX7CRZ6AoDT) — always current, updated with every release. This page is the **step-by-step tutorial with screenshots**. It matches FFT **v2.10.8** (November 2026).
 
 ## Introduction
 File Formatting Tool (FFT) is a Microsoft Word add-in. It formats regulatory documents for health authority submissions faster, more consistently and with fewer mistakes.
@@ -77,7 +77,7 @@ Click the gear icon in the top-right corner of the pane.
 - Heading keys **1–6** are fixed and cannot be changed.
 
 ### Version and Build Stamp
-The pane header shows `Ver. 2.10.7 · <build stamp>`. If the stamp is older than the latest announcement, Word is running a cached copy of the pane. See FAQ #1 (close Word, clear the add-in cache).
+The pane header shows `Ver. 2.10.8 · <build stamp>`. If the stamp is older than the latest announcement, Word is running a cached copy of the pane. See FAQ #1 (close Word, clear the add-in cache).
 
 ### Running Bar and Result Messages
 Every button shows a blue **running…** bar while it works and ends with a result message — even when there was nothing to do (for example "no highlighted text found"). Green success messages disappear after 3 seconds. When a message names the **FFT Script page**, the words are a link (v2.10.3): click it and the page opens on the script the message is about. Such a message stays at least 10 seconds, and no message disappears while your pointer is on it. Detailed results (for example the list of words 2.5 changed) stay under the button.
@@ -521,7 +521,7 @@ Turns section mentions ("2.5.4", "5.3.5.3") into links, following the region's c
 | Mention | US / EU | JP |
 |---|---|---|
 | A section of this document (e.g. 2.5.4 inside the 2.5) | Blue live link to the heading | Blue live link to the heading, written M2.5.4 (v2.9.1) |
-| A section of another document | Number turns blue; the link is made in docuBridge at publishing | M2 / M3: written M2.7.4, M + number blue, no brackets (v2.9.1; v1.7–2.9.0 wrote [M2.7.4]). A mention already typed as "M2.7.4" keeps its M. M4 / M5: stays black, written M4.2.1.1 |
+| A section of another document | Number turns blue; the link is made in docuBridge at publishing | M2 / M3: written M2.7.4, no brackets, in the text's own colour (v2.10.8: only a live link is blue; until 2.10.7 it was blue). A mention already typed as "M2.7.4" is left as it is. M4 / M5: left as typed |
 | A 項 or の form ("2.7.3.4.1項", "M2.7.2の3.2.3.1項") | — | Rewritten (tracked) to the one form: M2.7.3.4.1, M2.7.2.3.2.3.1; "M2.6の2.6.2項" → M2.6.2 (the section number already carries its module). Brackets already in the file ([M2.6.5.5]) are left as they are. |
 
 - Needs a numeric module from Step 1. USPI, SmPC and SOP show a warning.
@@ -656,6 +656,7 @@ Japanese translations of the EU SmPC, US PI or NMPA label are filed under JP Mod
 - **The arrow keys stop inside a table**: fixed in v2.8.6 — a table is crossed in one step whatever its size. If it still happens, click the paragraph after the table and go on.
 
 ## Version History
+- **v2.10.8** (Dec 1, 2026) — Only a live link is blue. In Japanese files Link Sections no longer colours a citation of another module: "2.7.2" still becomes "M2.7.2", in the same colour as the text around it, because this file holds no link to that module. Links inside the document (sections, tables, figures, references) stay blue. US and EU are unchanged. Files formatted before keep their blue citations.
 - **v2.10.7** (Dec 1, 2026) — Link Sections only touches real CTD sections. A number that merely looks like one — "3.2.2.1項" in a sentence taken from another document, "Table 3.2.3" of a study report — is left as typed and named in the result (before, it could be written as "M3.2.2.1" in blue). All regions. Document check: a new warning for a line that looks like a heading but is not on a heading style (a heading number typed at its start, or a number from the heading list on a body paragraph); such a line is missing from the TOC until you press its heading key.
 - **v2.10.6** (Nov 30, 2026) — 3.4 no longer records the TOC, the table list and the figure list as tracked changes. If Track Changes is on, FFT pauses it while it builds the lists and then puts your setting back. The rule is now simple: structure (Step 1, 3.4) is not tracked, content (2.2–2.5, 3.3) is. The style keys work as before.
 - **v2.10.5** (Nov 30, 2026) — The sections no longer get in each other's way. Do Step 1 first: the keys start after **Submit** (file already formatted? switch **Load Template** off, then Submit — the file is not changed). Keys run one at a time in the order pressed; if the pane says it is still working, wait a moment. 2.5 no longer changes a figure panel such as 「図 2.4-2A」 and can be run twice without doubling text. Link Sections removes only the 項 and no longer writes "M" twice. Update All Fields leaves tables alone, keeps the text of a reference whose target is gone (and names it), and the contents lists keep the FFT look. 3.2 Bookmarks: every reference entry gets its own bookmark — if your list has Japanese-language entries, run 3.2 once more. The sections follow the region of the last Step 1 Submit.
