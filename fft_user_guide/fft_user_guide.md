@@ -1,4 +1,4 @@
-> **📌 Two guides, two jobs.** For what FFT does today and the rules behind it, see [FFT — How It Works](https://claude.ai/artifact/W7u5DM3w3YRWX7CRZ6AoDT) — always current, updated with every release. This page is the **step-by-step tutorial with screenshots**. It matches FFT **v2.10.5** (November 2026).
+> **📌 Two guides, two jobs.** For what FFT does today and the rules behind it, see [FFT — How It Works](https://claude.ai/artifact/W7u5DM3w3YRWX7CRZ6AoDT) — always current, updated with every release. This page is the **step-by-step tutorial with screenshots**. It matches FFT **v2.10.6** (November 2026).
 
 ## Introduction
 File Formatting Tool (FFT) is a Microsoft Word add-in. It formats regulatory documents for health authority submissions faster, more consistently and with fewer mistakes.
@@ -77,7 +77,7 @@ Click the gear icon in the top-right corner of the pane.
 - Heading keys **1–6** are fixed and cannot be changed.
 
 ### Version and Build Stamp
-The pane header shows `Ver. 2.10.5 · <build stamp>`. If the stamp is older than the latest announcement, Word is running a cached copy of the pane. See FAQ #1 (close Word, clear the add-in cache).
+The pane header shows `Ver. 2.10.6 · <build stamp>`. If the stamp is older than the latest announcement, Word is running a cached copy of the pane. See FAQ #1 (close Word, clear the add-in cache).
 
 ### Running Bar and Result Messages
 Every button shows a blue **running…** bar while it works and ends with a result message — even when there was nothing to do (for example "no highlighted text found"). Green success messages disappear after 3 seconds. When a message names the **FFT Script page**, the words are a link (v2.10.3): click it and the page opens on the script the message is about. Such a message stays at least 10 seconds, and no message disappears while your pointer is on it. Detailed results (for example the list of words 2.5 changed) stay under the button.
@@ -552,6 +552,7 @@ One click builds the **Table of Contents**, **List of Tables** and **List of Fig
 3. Finalize → 3.4 → **Add TOC**.
 
 - A list with nothing to list is skipped (the pane says so).
+- The lists are not tracked changes (v2.10.6). If Track Changes is on, FFT pauses it while it builds the lists and switches it back on afterwards — the result says "Track Changes is on again". If it was off, it stays off.
 - JP (v2.9.0): the 目次 follows the partner's own template. A heading's level is the number of parts in its number — "2.5" is level 2, "2.6.3" level 3, "2.6.3.1" level 4 — and the 目次 lists six levels, down to the sixth part (2.5.1.1.1.1, 2.6.3.1.1.1). The 目次 / 表一覧 / 図一覧 titles sit at level 1, flush left; 略語一覧 at the module title's level. Entry indents, the 6 mm right indent and the page-number column are the partner's. Step 1 writes the levels for the module you chose, so on an older document re-run Step 1, then delete the 目次 and add it again.
 - JP: after Add TOC the pane reminds you of the finishing script (see the JP chapter).
 
@@ -654,6 +655,7 @@ Japanese translations of the EU SmPC, US PI or NMPA label are filed under JP Mod
 - **The arrow keys stop inside a table**: fixed in v2.8.6 — a table is crossed in one step whatever its size. If it still happens, click the paragraph after the table and go on.
 
 ## Version History
+- **v2.10.6** (Nov 30, 2026) — 3.4 no longer records the TOC, the table list and the figure list as tracked changes. If Track Changes is on, FFT pauses it while it builds the lists and then puts your setting back. The rule is now simple: structure (Step 1, 3.4) is not tracked, content (2.2–2.5, 3.3) is. The style keys work as before.
 - **v2.10.5** (Nov 30, 2026) — The sections no longer get in each other's way. Do Step 1 first: the keys start after **Submit** (file already formatted? switch **Load Template** off, then Submit — the file is not changed). Keys run one at a time in the order pressed; if the pane says it is still working, wait a moment. 2.5 no longer changes a figure panel such as 「図 2.4-2A」 and can be run twice without doubling text. Link Sections removes only the 項 and no longer writes "M" twice. Update All Fields leaves tables alone, keeps the text of a reference whose target is gone (and names it), and the contents lists keep the FFT look. 3.2 Bookmarks: every reference entry gets its own bookmark — if your list has Japanese-language entries, run 3.2 once more. The sections follow the region of the last Step 1 Submit.
 - **v2.10.4** (Nov 30, 2026) — Heading keys keep the other headings' numbers. On some files (headings numbered by a script, not by the keys) the first heading key of a Word session took the number off every other heading. Now the key leaves a correct number list alone, and if a heading does lose its number the key puts it back and tells you ("Heading numbers kept — N heading(s) pinned to the list"). Also: a style key pressed with only the cursor in a paragraph formats that paragraph — no need to select it first; an empty paragraph is left alone. Step 1 **Submit** with no module chosen no longer clears the module.
 - **v2.10.3** (Nov 30, 2026) — The FFT Script page from the pane: every message that names the FFT Script page carries a link to it (it opens on the right script and region), the Step 1 result lines too, and Settings → About has an **FFT Script** button. A message with the link stays at least 10 seconds; no message disappears while the pointer is on it.
