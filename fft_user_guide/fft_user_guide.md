@@ -1,4 +1,4 @@
-> **📌 Two guides, two jobs.** For what FFT does today and the rules behind it, see [FFT — How It Works](https://claude.ai/artifact/W7u5DM3w3YRWX7CRZ6AoDT) — always current, updated with every release. This page is the **step-by-step tutorial with screenshots**. It matches FFT **v2.10.6** (November 2026).
+> **📌 Two guides, two jobs.** For what FFT does today and the rules behind it, see [FFT — How It Works](https://claude.ai/artifact/W7u5DM3w3YRWX7CRZ6AoDT) — always current, updated with every release. This page is the **step-by-step tutorial with screenshots**. It matches FFT **v2.10.7** (November 2026).
 
 ## Introduction
 File Formatting Tool (FFT) is a Microsoft Word add-in. It formats regulatory documents for health authority submissions faster, more consistently and with fewer mistakes.
@@ -77,7 +77,7 @@ Click the gear icon in the top-right corner of the pane.
 - Heading keys **1–6** are fixed and cannot be changed.
 
 ### Version and Build Stamp
-The pane header shows `Ver. 2.10.6 · <build stamp>`. If the stamp is older than the latest announcement, Word is running a cached copy of the pane. See FAQ #1 (close Word, clear the add-in cache).
+The pane header shows `Ver. 2.10.7 · <build stamp>`. If the stamp is older than the latest announcement, Word is running a cached copy of the pane. See FAQ #1 (close Word, clear the add-in cache).
 
 ### Running Bar and Result Messages
 Every button shows a blue **running…** bar while it works and ends with a result message — even when there was nothing to do (for example "no highlighted text found"). Green success messages disappear after 3 seconds. When a message names the **FFT Script page**, the words are a link (v2.10.3): click it and the page opens on the script the message is about. Such a message stays at least 10 seconds, and no message disappears while your pointer is on it. Detailed results (for example the list of words 2.5 changed) stay under the button.
@@ -528,6 +528,7 @@ Turns section mentions ("2.5.4", "5.3.5.3") into links, following the region's c
 - Only mentions with three or more segments are linked ("2.5" alone could be a dose).
 - Figure and table numbers are not section mentions: in "図 2.6.1-1" or "Table 2.6.1-3" the number belongs to Link Mentions, so it gets one link, to the caption (v2.1.11).
 - "N mention(s) left as typed next to tracked changes" in the result: accept the tracked changes in that paragraph, then run Link Sections again (v2.10.5).
+- "N number(s) that are not CTD sections left as typed" in the result (v2.10.7): the number has the look of a section but the CTD has no such section — for example "3.2.2.1項" in a sentence taken from another document (there it is a section of that document), or "Table 3.2.3" of a study report. FFT leaves it exactly as typed. If it is a section of another module, type the module in front ("M2.7.2の3.2.2.1項") and run Link Sections again.
 
 #### Update All Fields
 Refreshes the fields in one click: cross-references, caption numbers and the TOC.
@@ -564,7 +565,7 @@ The last step before a file leaves your desk (v2.10.0). Save the document, click
 
 - **Nothing in the file changes.** You get a report on the page and a copy as a text file.
 - **Errors** must be fixed: a caption number used twice, a caption series that does not run 1, 2, 3, a caption typed inside another paragraph, a link whose target is gone, "Error! Reference source not found", a broken field, a footnote without its mark.
-- **Warnings** are for you to look at: the 目次 or a list out of date, comments, tracked changes or highlights still in the file, paragraphs not on an FFT style, a caption away from its table, a table inside a table. JP: the 38-line grid, "MS Mincho" font names, leftover Chinese fonts.
+- **Warnings** are for you to look at: the 目次 or a list out of date, comments, tracked changes or highlights still in the file, paragraphs not on an FFT style, a line that looks like a heading but is not on a heading style (v2.10.7: it is missing from the TOC — put the cursor in it and press its heading key), a caption away from its table, a table inside a table. JP: the 38-line grid, "MS Mincho" font names, leftover Chinese fonts.
 - **File before formatting** (optional): add the file as it was before FFT and the body text, every table cell, the pictures and the footnotes are compared. Typography edits of 2.5 show up there, as they should; anything else should not.
 - Places are named by section heading and the paragraph's first words: search for the words in Word (Ctrl+F).
 - Fix, save, run the check again. JP: run **Page grid & tables** first, then the check.
@@ -655,6 +656,7 @@ Japanese translations of the EU SmPC, US PI or NMPA label are filed under JP Mod
 - **The arrow keys stop inside a table**: fixed in v2.8.6 — a table is crossed in one step whatever its size. If it still happens, click the paragraph after the table and go on.
 
 ## Version History
+- **v2.10.7** (Dec 1, 2026) — Link Sections only touches real CTD sections. A number that merely looks like one — "3.2.2.1項" in a sentence taken from another document, "Table 3.2.3" of a study report — is left as typed and named in the result (before, it could be written as "M3.2.2.1" in blue). All regions. Document check: a new warning for a line that looks like a heading but is not on a heading style (a heading number typed at its start, or a number from the heading list on a body paragraph); such a line is missing from the TOC until you press its heading key.
 - **v2.10.6** (Nov 30, 2026) — 3.4 no longer records the TOC, the table list and the figure list as tracked changes. If Track Changes is on, FFT pauses it while it builds the lists and then puts your setting back. The rule is now simple: structure (Step 1, 3.4) is not tracked, content (2.2–2.5, 3.3) is. The style keys work as before.
 - **v2.10.5** (Nov 30, 2026) — The sections no longer get in each other's way. Do Step 1 first: the keys start after **Submit** (file already formatted? switch **Load Template** off, then Submit — the file is not changed). Keys run one at a time in the order pressed; if the pane says it is still working, wait a moment. 2.5 no longer changes a figure panel such as 「図 2.4-2A」 and can be run twice without doubling text. Link Sections removes only the 項 and no longer writes "M" twice. Update All Fields leaves tables alone, keeps the text of a reference whose target is gone (and names it), and the contents lists keep the FFT look. 3.2 Bookmarks: every reference entry gets its own bookmark — if your list has Japanese-language entries, run 3.2 once more. The sections follow the region of the last Step 1 Submit.
 - **v2.10.4** (Nov 30, 2026) — Heading keys keep the other headings' numbers. On some files (headings numbered by a script, not by the keys) the first heading key of a Word session took the number off every other heading. Now the key leaves a correct number list alone, and if a heading does lose its number the key puts it back and tells you ("Heading numbers kept — N heading(s) pinned to the list"). Also: a style key pressed with only the cursor in a paragraph formats that paragraph — no need to select it first; an empty paragraph is left alone. Step 1 **Submit** with no module chosen no longer clears the module.
