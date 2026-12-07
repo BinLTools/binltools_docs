@@ -1,4 +1,4 @@
-> **📌 Two guides, two jobs.** For what FFT does today and the rules behind it, see [FFT — How It Works](https://claude.ai/artifact/W7u5DM3w3YRWX7CRZ6AoDT) — always current, updated with every release. This page is the **step-by-step tutorial with screenshots**. It matches FFT **v2.10.8** (November 2026).
+> **📌 Two guides, two jobs.** For what FFT does today and the rules behind it, see [FFT — How It Works](https://claude.ai/artifact/W7u5DM3w3YRWX7CRZ6AoDT) — always current, updated with every release. This page is the **step-by-step tutorial with screenshots**. It matches FFT **v2.10.9** (November 2026).
 
 ## Introduction
 File Formatting Tool (FFT) is a Microsoft Word add-in. It formats regulatory documents for health authority submissions faster, more consistently and with fewer mistakes.
@@ -77,7 +77,7 @@ Click the gear icon in the top-right corner of the pane.
 - Heading keys **1–6** are fixed and cannot be changed.
 
 ### Version and Build Stamp
-The pane header shows `Ver. 2.10.8 · <build stamp>`. If the stamp is older than the latest announcement, Word is running a cached copy of the pane. See FAQ #1 (close Word, clear the add-in cache).
+The pane header shows `Ver. 2.10.9 · <build stamp>`. If the stamp is older than the latest announcement, Word is running a cached copy of the pane. See FAQ #1 (close Word, clear the add-in cache).
 
 ### Running Bar and Result Messages
 Every button shows a blue **running…** bar while it works and ends with a result message — even when there was nothing to do (for example "no highlighted text found"). Green success messages disappear after 3 seconds. When a message names the **FFT Script page**, the words are a link (v2.10.3): click it and the page opens on the script the message is about. Such a message stays at least 10 seconds, and no message disappears while your pointer is on it. Detailed results (for example the list of words 2.5 changed) stay under the button.
@@ -437,7 +437,7 @@ JP adds the partner's house style:
 - Ranges in English text and table cells → en dash (68 pM – 6.8 µM); reference list keeps hyphens
 - Missing space between number and unit → 0.68 nM (also in tables)
 - Unit products → middle dot (μg·h/mL)
-- ～ in the English reference list → hyphen; reference list blue; stray blue study numbers in tables back to black
+- ～ in the English reference list → hyphen; stray blue study numbers in tables back to black. The reference list is not coloured (v2.10.9): only a link is blue
 - Legacy Symbol-font Greek letters (μ, α, γ, ∞) repaired
 - "ug/mL", "ug/kg", "ug/L" typed for µ → µg/… (never after a letter: "drug/mL" is left alone)
 - The sign after CD4 / CD8 / CD3 / CD95 set plain — never superscript, the partner's 2.4 standard (also in tables; "CD4+/CD8+ signs set plain: N" in the list)
@@ -566,6 +566,7 @@ The last step before a file leaves your desk (v2.10.0). Save the document, click
 - **Nothing in the file changes.** You get a report on the page and a copy as a text file.
 - **Errors** must be fixed: a caption number used twice, a caption series that does not run 1, 2, 3, a caption typed inside another paragraph, a link whose target is gone, "Error! Reference source not found", a broken field, a footnote without its mark.
 - **Warnings** are for you to look at: the 目次 or a list out of date, comments, tracked changes or highlights still in the file, paragraphs not on an FFT style, a line that looks like a heading but is not on a heading style (v2.10.7: it is missing from the TOC — put the cursor in it and press its heading key), a caption away from its table, a table inside a table. JP: the 38-line grid, "MS Mincho" font names, leftover Chinese fonts.
+- **Japanese files, reference list** (v2.10.9): a warning when journal entries are not in the ICMJE (Vancouver) form — "Authors. Title. Journal. Year;Volume(Issue):Pages.", first six authors then "et al.". The check only reports; the tool team's script writes the proposals as tracked changes.
 - **File before formatting** (optional): add the file as it was before FFT and the body text, every table cell, the pictures and the footnotes are compared. Typography edits of 2.5 show up there, as they should; anything else should not.
 - Places are named by section heading and the paragraph's first words: search for the words in Word (Ctrl+F).
 - Fix, save, run the check again. JP: run **Page grid & tables** first, then the check.
@@ -656,6 +657,7 @@ Japanese translations of the EU SmPC, US PI or NMPA label are filed under JP Mod
 - **The arrow keys stop inside a table**: fixed in v2.8.6 — a table is crossed in one step whatever its size. If it still happens, click the paragraph after the table and go on.
 
 ## Version History
+- **v2.10.9** (Dec 7, 2026) — Reference lists in Japanese modules follow ICMJE (Vancouver), as the partner confirmed. **3.2 Bookmarks and the 2.5 citation rule** read an entry's publication year: in this form the year comes after the title, so a title that itself contains a year ("… in China, 2013.") no longer gives the entry the wrong bookmark. **2.5 no longer colours the Japanese reference list blue** — only a link is blue; a list that is already blue is left as it is. **Document check (JP)** warns when journal entries are not in the ICMJE form. The list itself is brought to the form by a script the tool team runs (tracked changes with comments; a journal entry cited nowhere in the text is proposed for deletion); the pane never rewrites a list. Nothing to re-run on files already delivered.
 - **v2.10.8** (Dec 1, 2026) — Only a live link is blue. In Japanese files Link Sections no longer colours a citation of another module: "2.7.2" still becomes "M2.7.2", in the same colour as the text around it, because this file holds no link to that module. Links inside the document (sections, tables, figures, references) stay blue. US and EU are unchanged. Files formatted before keep their blue citations.
 - **v2.10.7** (Dec 1, 2026) — Link Sections only touches real CTD sections. A number that merely looks like one — "3.2.2.1項" in a sentence taken from another document, "Table 3.2.3" of a study report — is left as typed and named in the result (before, it could be written as "M3.2.2.1" in blue). All regions. Document check: a new warning for a line that looks like a heading but is not on a heading style (a heading number typed at its start, or a number from the heading list on a body paragraph); such a line is missing from the TOC until you press its heading key.
 - **v2.10.6** (Nov 30, 2026) — 3.4 no longer records the TOC, the table list and the figure list as tracked changes. If Track Changes is on, FFT pauses it while it builds the lists and then puts your setting back. The rule is now simple: structure (Step 1, 3.4) is not tracked, content (2.2–2.5, 3.3) is. The style keys work as before.
