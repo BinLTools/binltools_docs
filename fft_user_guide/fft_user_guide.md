@@ -77,7 +77,7 @@ Click the gear icon in the top-right corner of the pane.
 - Heading keys **1–6** are fixed and cannot be changed.
 
 ### Version and Build Stamp
-The pane header shows `Ver. 2.10.14 · <build stamp>`. If the stamp is older than the latest announcement, Word is running a cached copy of the pane. See FAQ #1 (close Word, clear the add-in cache).
+The pane header shows `Ver. 2.10.15 · <build stamp>`. If the stamp is older than the latest announcement, Word is running a cached copy of the pane. See FAQ #1 (close Word, clear the add-in cache).
 
 ### Running Bar and Result Messages
 Every button shows a blue **running…** bar while it works and ends with a result message — even when there was nothing to do (for example "no highlighted text found"). Green success messages disappear after 3 seconds. When a message names the **FFT Script page**, the words are a link (v2.10.3): click it and the page opens on the script the message is about. Such a message stays at least 10 seconds, and no message disappears while your pointer is on it. Detailed results (for example the list of words 2.5 changed) stay under the button.
@@ -661,6 +661,7 @@ Japanese translations of the EU SmPC, US PI or NMPA label are filed under JP Mod
 - **The arrow keys stop inside a table**: fixed in v2.8.6 — a table is crossed in one step whatever its size. If it still happens, click the paragraph after the table and go on.
 
 ## Version History
+- **v2.10.15** (Dec 16, 2026) — **Automatic formatting run by the tool team** (US files): words that a reviewer deleted with Track Changes right behind a table or figure number now stay in the file as a deletion, so Reject brings them back. Before, they disappeared while the visible text was right. Nothing changed in the pane.
 - **v2.10.14** (Dec 15, 2026) — **Automatic formatting run by the tool team** (US and Japanese files): the page numbers in the table of contents and the lists of tables and figures are now set as the very last step and compared with the printed pages. Before, they could be one to three pages off. Nothing changed in the pane: after your own edits, use 3.4 or Update All Fields as before.
 - **v2.10.13** (Dec 15, 2026) — **Document check** (FFT Script page): in a US file whose captions are numbered by chapter ("Figure 11-2"), a plain "Figure 2" left in the text is now a warning; headings deeper than level 5 that the table of contents lists no longer make it look out of date; a heading that prints without its number, because the line in front of it has a hidden paragraph mark, is a warning. Nothing changed in the pane.
 - **v2.10.12** (Dec 15, 2026) — **Document check** (FFT Script page): reads the table and figure numbers of a study report ("Table 11-9") and of a general document ("Table 12"), so typed numbers that are not links are found there too; a reference written twice in a row is an error; with the file before formatting, two pictures that changed places are an error. Nothing changed in the pane.
