@@ -104,3 +104,9 @@ If the pane (Step 1, 2.4, 3.1) or Word itself is slow on a file with many figure
    - **"FFT is still working…"**: the key before this one has not finished. Wait a moment and press again. Keys run one at a time, in the order you press them.
    - **"… running… Please wait until it has finished."**: a section (for example 2.5 or 3.3) is still running. Keys and other buttons wait until it is done.
    - If the pane stays busy for a long time with nothing happening in Word, check whether Word is showing a dialog box behind the window. If nothing helps, close the pane and open it again.
+
+#### 18. In my Japanese file "[M2.7.2]" is blue but it is not a link. Is that right? ####
+   - Yes (since v2.11.0). The Japan partner asked for this form: a reference to another document of Modules 1–3 is written [M2.7.2] with M and the number in blue and the two brackets in black. It is the one blue text that is not a link, because the other document is not in this file.
+   - A section of the same document is different: it stays "2.7.3.4.1項" and the number is a real link to the heading. A document of Module 4 or 5 is written M5.3.5.1 in black without brackets.
+   - **3.3 Link Sections** writes all three in running text. It does not edit table cells: the result tells you how many references in cells are not in the form, and the **Document check** lists each one. Send the file to the tool team, or correct those cells by hand.
+   - Any other blue text without a link is reported by the Document check as a warning: make it the link it looks like, or set it black.
