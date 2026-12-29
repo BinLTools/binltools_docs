@@ -1,4 +1,4 @@
-> **📌 Two guides, two jobs.** For what FFT does today and the rules behind it, see [FFT — How It Works](https://claude.ai/artifact/W7u5DM3w3YRWX7CRZ6AoDT) — always current, updated with every release. This page is the **step-by-step tutorial with screenshots**. It matches FFT **v2.11.0** (December 2026).
+> **📌 Two guides, two jobs.** For what FFT does today and the rules behind it, see [FFT — How It Works](https://claude.ai/artifact/W7u5DM3w3YRWX7CRZ6AoDT) — always current, updated with every release. This page is the **step-by-step tutorial with screenshots**. It matches FFT **v2.12.0** (December 2026).
 
 ## Introduction
 File Formatting Tool (FFT) is a Microsoft Word add-in. It formats regulatory documents for health authority submissions faster, more consistently and with fewer mistakes.
@@ -69,7 +69,6 @@ The pill at the top of the pane shows whether the style keys are active. It has 
 Click the gear icon in the top-right corner of the pane.
 
 - **About** — version number, **Sign out**, a **Documentation** button (opens the guide list on binltools.com: install guide, this user guide, FAQ) and an **FFT Script** button (v2.10.3: opens the FFT Script page in your browser, on the region chosen in Step 1).
-- **Speed (beta)** — **Fast 2.5 text rules** (v2.10.0): runs the six text rules of 2.5 in batches. Same edits, fewer waits. Off unless you switch it on; click **Save**.
 - **Notifications** — how long messages stay on screen (seconds), and whether to show success / warning / error messages.
 - **Shortcuts** — click a key box, press the new key, then **Save**. **Reset to Defaults** restores the original keys. See 2.1 for the default keys.
 
@@ -77,7 +76,7 @@ Click the gear icon in the top-right corner of the pane.
 - Heading keys **1–6** are fixed and cannot be changed.
 
 ### Version and Build Stamp
-The pane header shows `Ver. 2.11.0 · <build stamp>`. If the stamp is older than the latest announcement, Word is running a cached copy of the pane. See FAQ #1 (close Word, clear the add-in cache).
+The pane header shows `Ver. 2.12.0 · <build stamp>`. If the stamp is older than the latest announcement, Word is running a cached copy of the pane. See FAQ #1 (close Word, clear the add-in cache).
 
 ### Running Bar and Result Messages
 Every button shows a blue **running…** bar while it works and ends with a result message — even when there was nothing to do (for example "no highlighted text found"). Green success messages disappear after 3 seconds. When a message names the **FFT Script page**, the words are a link (v2.10.3): click it and the page opens on the script the message is about. Such a message stays at least 10 seconds, and no message disappears while your pointer is on it. Detailed results (for example the list of words 2.5 changed) stay under the button.
@@ -214,13 +213,13 @@ Step 2 has five sections:
 - 2.2 Table Cells — tables, in one click or by rectangle
 - 2.3 Normalize Symbols — full-width symbols → English (not for JP)
 - 2.4 Clean Leftover CN Fonts — Chinese fonts on translated text (JP only)
-- 2.5 Scientific Typography — italics, subscripts and (JP) house-style text fixes
+- 2.5 Scientific Typography — italics and subscripts; no word is changed (v2.12.0)
 
-**Work in this order: 2.1 → 2.2 → 2.3 / 2.4 → 2.5.** 2.5 restores an italic that covers a whole cell after 2.2, and Step 3 cross-references need 2.5's corrected text.
+**Work in this order: 2.1 → 2.2 → 2.3 / 2.4 → 2.5.** 2.5 restores an italic that covers a whole cell after 2.2.
 
 💡 Tips:
 - A style key can be undone with Ctrl + Z.
-- 2.3, 2.4 and 2.5 change the whole document. Their text edits land as **tracked changes** — review them in Track Changes rather than undoing.
+- 2.3, 2.4 and 2.5 work on the whole document. The text edits of 2.3 and 2.4 land as **tracked changes** — review them in Track Changes rather than undoing. 2.5 changes no word (v2.12.0).
 
 ### 2.1 Styles
 ![20](/fft_user_guide/images/20.png)
@@ -421,7 +420,7 @@ Translated text often keeps Chinese fonts (DengXian, SimSun, YaHei, 游明朝…
 ### 2.5 Scientific Typography
 ![40](/fft_user_guide/images/40.png)
 
-One click fixes scientific typography in the whole document. **Run it after 2.2 and before 3.3.**
+One click sets scientific typography in the whole document. **Run it after 2.2.** It changes the look only: no word, sign or number is changed (v2.12.0).
 
 The result list ends with the time it took and its slowest steps (v2.10.0), for example "Time: 95 s · slowest: subscripts 40 s, table colour 22 s". If 2.5 feels slow on a large file, send us that line.
 
@@ -431,23 +430,18 @@ Every region:
 - Inside tables too
 - A subscript the translator faked by shrinking the digits ("50" at 6.5 pt, not a real subscript) is first restored to the size of the text around it, so it no longer comes out tiny. Subscripts that already exist are left alone and counted separately ("Already sub/superscript, left alone").
 
-JP adds the partner's house style:
-- Citations → "Rosenberg et al. 2016, Topalian et al. 2012" — "et al." for every paper with two or more authors (read from the reference list), a single author bare; the two-author form "Zou and Chen 2008" is no longer used (partner rule, Oct 20, 2026)
-- Ranges with a unit in Japanese text → 1～75 mg/kg; every wave dash → ～
-- Ranges in English text and table cells → en dash (68 pM – 6.8 µM); reference list keeps hyphens
-- Missing space between number and unit → 0.68 nM (also in tables)
-- Unit products → middle dot (μg·h/mL)
-- ～ in the English reference list → hyphen; stray blue study numbers in tables back to black. The reference list is not coloured (v2.10.9): only a link is blue
-- Legacy Symbol-font Greek letters (μ, α, γ, ∞) repaired
-- "ug/mL", "ug/kg", "ug/L" typed for µ → µg/… (never after a letter: "drug/mL" is left alone)
+JP adds:
 - The sign after CD4 / CD8 / CD3 / CD95 set plain — never superscript, the partner's 2.4 standard (also in tables; "CD4+/CD8+ signs set plain: N" in the list)
+- Stray blue study numbers in tables back to black. The reference list is not coloured (v2.10.9): only a link is blue
+- A count of the semicolons inside Japanese sentences ("Semicolons in JP text: N — review by hand"); nothing is changed
 
-While it runs, the bar at the top names the step it is on — "2.5 · 3/14 PK subscripts" (v2.8.11). Only the steps for the region are counted: four under US/EU, sixteen under JP.
+**No longer done by 2.5 (v2.12.0):** citations in one form ("Rosenberg et al. 2016"), ～ ranges, the en dash in English ranges, the space between number and unit, the middle dot in unit products (μg·h/mL), "ug" → μg, Symbol-font Greek letters, and the dash in the reference list. These are changes to the words. They are made at the translation stage (the Regulatory Translator), where they are checked against the source, and a file arrives at FFT with them already in place. A file sent to us for formatting only keeps its words as its author wrote them. If you see such a thing in a file, tell the tool team; do not expect 2.5 to change it.
+
+While it runs, the bar at the top names the step it is on — "2.5 · 3/6 PK subscripts" (v2.8.11). Only the steps for the region are counted: three under US/EU, six under JP.
 
 What you see afterwards:
-- **Text edits are tracked changes.** Review them before accepting.
 - **Italic, subscript and colour are not tracked** — Word does not record formatting made by an add-in. The list under the button names every word FFT italicised or subscripted.
-- Anything FFT is unsure about (a citation group it cannot rewrite safely) is left as typed and named in the list under the button. FFT never highlights text (v2.8.6).
+- FFT never highlights text (v2.8.6).
 
 ## Step 3 Finalize
 Step 3 builds the document-wide structures. Work the four sections in order; the TOC is always last.
@@ -520,19 +514,20 @@ Turns section mentions ("2.5.4", "5.3.5.3") into links, following the region's c
 
 | Mention | US / EU | JP |
 |---|---|---|
-| A section of this document (e.g. 2.5.4 inside the 2.5) | Blue live link to the heading | Written "2.5.4項"; the number is a blue live link to the heading, 項 stays outside the link. A typed "M2.5.4" or "[M2.5.4]" goes back to "2.5.4項" (tracked) |
-| A section of another document, Modules 1–3 | Number turns blue; the link is made in docuBridge at publishing | Written [M2.7.4]: M and the number in blue, the brackets in black. It is not a link in this file. "2.6.2項" → [M2.6.2]; "M2.7.2の3.2.3.1項" → [M2.7.2.3.2.3.1]; "M2.6の2.6.2項" → [M2.6.2] (tracked) |
-| A document of Module 4 or 5 | Number turns blue | Written M5.3.5.1, black, no brackets. "[M5.3.5.1]" loses its brackets (tracked). A bare "5.3.5.1" is left as typed |
+| A section of this document (e.g. 2.5.4 inside the 2.5) | Blue live link to the heading | The form is "2.5.4項": the number becomes a blue live link to the heading, 項 stays outside the link. A typed "M2.5.4" or "[M2.5.4]" is left as typed and listed |
+| A section of another document, Modules 1–3 | Number turns blue; the link is made in docuBridge at publishing | The form is [M2.7.4]: M and the number are set blue, the brackets black. It is not a link in this file. Another form ("2.6.2項", "M2.7.2の3.2.3.1項") is left as typed and listed |
+| A document of Module 4 or 5 | Number turns blue | The form is M5.3.5.1, black, no brackets: a blue one is set black. "[M5.3.5.1]" is left as typed and listed. A bare "5.3.5.1" is left as typed |
 
-This is the form the Japan partner confirmed in December 2026 (v2.11.0). It replaces "M + number for every section" (v2.9.1) and the black M-form (v2.10.8).
+This is the form the Japan partner confirmed in December 2026 (v2.11.0).
 
-- **Table cells are not edited by the pane.** The result says how many section references in table cells are not in the form; the Document check lists each one. The tool team's script writes them as tracked changes.
-- Left as typed and named in the result: a bracketed list ("[M2.7.3.2.1及びM2.7.3.1]"), a reference inside a tracked insertion that is not accepted yet, a section number this document has no heading for.
+- **Link Sections gives the link and the colours. It does not write the words (v2.12.0).** A reference typed in another form is left exactly as typed; the result says how many, each with the form it should read ("[M2.5.4] → 2.5.4項"), and the Document check lists them. The words are written at the translation stage (the Regulatory Translator); after that, run Link Sections again. In a file sent for formatting only, RA decides whether the words change.
+- **Table cells**: a reference in the confirmed form gets its link or colours; one in another form is counted and listed, like in running text.
+- Also left as typed and named in the result: a bracketed list ("[M2.7.3.2.1及びM2.7.3.1]"), a section number this document has no heading for.
 - Needs a numeric module from Step 1. USPI, SmPC and SOP show a warning.
 - Only mentions with three or more segments are linked ("2.5" alone could be a dose).
 - Figure and table numbers are not section mentions: in "図 2.6.1-1" or "Table 2.6.1-3" the number belongs to Link Mentions, so it gets one link, to the caption (v2.1.11).
 - "N mention(s) left as typed next to tracked changes" in the result: accept the tracked changes in that paragraph, then run Link Sections again (v2.10.5).
-- "N number(s) that are not CTD sections left as typed" in the result (v2.10.7): the number has the look of a section but the CTD has no such section — for example "3.2.2.1項" in a sentence taken from another document (there it is a section of that document), or "Table 3.2.3" of a study report. FFT leaves it exactly as typed. If it is a section of another module, type the module in front ("M2.7.2の3.2.2.1項") and run Link Sections again.
+- "N number(s) that are not CTD sections left as typed" in the result (v2.10.7): the number has the look of a section but the CTD has no such section — for example "3.2.2.1項" in a sentence taken from another document (there it is a section of that document), or "Table 3.2.3" of a study report. FFT leaves it exactly as typed. If it is a section of another module, write it in the confirmed form ([M2.7.2.3.2.2.1]) and run Link Sections again.
 
 #### Update All Fields
 Refreshes the fields in one click: cross-references, caption numbers and the TOC.
@@ -570,9 +565,9 @@ The last step before a file leaves your desk (v2.10.0). Save the document, click
 - **Nothing in the file changes.** You get a report on the page and a copy as a text file.
 - **Errors** must be fixed: a caption number used twice, a caption series that does not run 1, 2, 3, a caption typed inside another paragraph, a link whose target is gone, "Error! Reference source not found", a broken field, a footnote without its mark.
 - **Warnings** are for you to look at: the 目次 or a list out of date, comments, tracked changes or highlights still in the file, paragraphs not on an FFT style, a line that looks like a heading but is not on a heading style (v2.10.7: it is missing from the TOC — put the cursor in it and press its heading key), a caption away from its table, a table inside a table. JP: the 38-line grid, "MS Mincho" font names, leftover Chinese fonts.
-- **Japanese files, reference list** (v2.10.9): a warning when journal entries are not in the ICMJE (Vancouver) form — "Authors. Title. Journal. Year;Volume(Issue):Pages.", first six authors then "et al.". The check only reports; the tool team's script writes the proposals as tracked changes.
+- **Japanese files, reference list** (v2.10.9): a warning when journal entries are not in the ICMJE (Vancouver) form — "Authors. Title. Journal. Year;Volume(Issue):Pages.", first six authors then "et al.". The check only reports; the list is rewritten at the translation stage (Regulatory Translator), as tracked changes — FFT does not rewrite a list (v2.12.0).
 - **Caption bookmark names** (v2.10.10): a warning when captions were renumbered and a caption's hidden bookmark still carries its old number. The links are right; only a link you hover shows the old number (on the 2.7.6, the link to 表 2.7.6.8-2 showed FFT_Tab_2_7_6_7_2). The tool team's script renames the bookmarks; nothing visible changes.
-- **Section references, colours, figure captions** (v2.11.0). New warnings: a section reference in a Japanese file that is not in the partner's form (see 3.3 Link Sections above; table cells are read too), or a section of this document with no link on its number; text in blue with no link behind it (all regions; the M + number of a Japanese [M…] reference is the one exception); an author–year citation that names an entry of the reference list but is typed text; a figure caption above its figure or behind its source / note lines (a warning in Japanese files); a link whose target is text inside a tracked insertion (after a Reject the link points at nothing); bold set by hand on a heading (the 目次 copies it).
+- **Section references, colours, figure captions** (v2.11.0). New warnings: a section reference in a Japanese file that is not in the partner's form (see 3.3 Link Sections above; table cells are read too; since v2.12.0 FFT lists it and the words are written at the translation stage), or a section of this document with no link on its number; text in blue with no link behind it (all regions; the M + number of a Japanese [M…] reference is the one exception); an author–year citation that names an entry of the reference list but is typed text; a figure caption above its figure or behind its source / note lines (a warning in Japanese files); a link whose target is text inside a tracked insertion (after a Reject the link points at nothing); bold set by hand on a heading (the 目次 copies it).
 - **Table and figure numbers in the text** (v2.10.11): a warning when a number such as "Table 2.7.4-5" / 「表 2.7.4-5」 is typed text and not a link. Every place is listed. Run **3.3 Link Mentions**: a link follows its table when tables are renumbered, a typed number does not. If a caption label was copied into a sentence, the check reports that sentence as a caption — type the number over the copied one, then run 3.3.
 - **A reference written twice** (v2.10.12): an error when a number stands twice in a row in a sentence, such as "Table 11-9Table 11-9". Delete the typed copy and keep the link. The check now also reads the numbering of a study report ("Table 11-9") and of a general document ("Table 12"). In a US file whose captions are numbered by chapter ("Figure 11-2"), a plain "Figure 2" left in the text is a warning (v2.10.13): it still carries the number from before the captions were renumbered.
 - **Pictures Word may not show** (v2.10.11): a warning for a picture that is in the file but may not be seen — cut by a line or a table row of exact height, larger than the page, behind the text, off the page, or hidden. Each place gives the section, the nearest caption and the numbers, and says what to do (usually Line spacing: Single, or Row height: At least).
@@ -594,7 +589,7 @@ Once the check is clean the document is ready for final QC and submission export
 | Heading numbers | Auto; USPI typed (FDA PLR) | Typed (EMA QRD) | Auto; 1.6 labels typed |
 | 2.3 Normalize Symbols | Yes | Yes | Disabled |
 | 2.4 Clean CN Fonts | — | — | Yes |
-| 2.5 Typography | Italics + subscripts | Italics + subscripts | + citations, ranges, units |
+| 2.5 Typography | Italics + subscripts | Italics + subscripts | + CD signs plain, table text black |
 | After the pane | — | — | jp_finalize.py |
 
 ## JP Workflow End to End
@@ -637,7 +632,7 @@ Decide once per document, before Step 2, and keep to the same column through the
 |---|---|---|
 | **When** | The tables are already laid out the way the receiver wants — typically the same layout as the English source | The tables need formatting: newly translated, pasted from another source, or inconsistent with each other |
 | **2.2 Table Cells** | Skip | **Format whole table** on every table with Table type **Standard**, the **略語一覧** preset on that one (manual mode for unusual ones) |
-| **2.5 Typography** | Run. It still corrects text inside tables: subscripts, unit spaces, ranges, Greek letters | Run, after 2.2 |
+| **2.5 Typography** | Run. It still sets italics and subscripts inside tables; no word changes | Run, after 2.2 |
 | **Page grid & tables script** | both table boxes **unticked** — every table stays byte-for-byte as in the input | *略語一覧 table* **ticked**, and *All other tables to 10 pt* when the script runs before the pane (rows 4–6 above) |
 
 - The two steps in a column belong together: the approved look for B needs both 2.2 and the ticks.
@@ -657,7 +652,7 @@ Japanese translations of the EU SmPC, US PI or NMPA label are filed under JP Mod
 ## Good to Know
 - **Work on a local copy**: download the file from SharePoint and open it with AutoSave off before Step 1. A document open from the SharePoint site is merged by co-authoring while FFT works, and such a merge once dropped the heading list (October 2026).
 - **Sign-in**: once per computer. The pane shows your e-mail at the top; Settings → Sign out on a shared PC.
-- **Track Changes**: Step 1 switches it off. 2.3, 2.4, 2.5 and 3.3 switch it on and leave it on.
+- **Track Changes**: Step 1 switches it off. 2.3, 2.4, 2.5 and 3.3 switch it on and leave it on. 2.5 and Link Sections themselves change no word (v2.12.0).
 - **Formatting is not tracked**: italics, subscripts and colours made by 2.5 do not show as revisions. Read the list under the button.
 - **Text boxes** are not reached by 2.5. Fix them by hand.
 - **Pane looks old after an update**: check the build stamp, then FAQ #1.
@@ -666,6 +661,7 @@ Japanese translations of the EU SmPC, US PI or NMPA label are filed under JP Mod
 - **The arrow keys stop inside a table**: fixed in v2.8.6 — a table is crossed in one step whatever its size. If it still happens, click the paragraph after the table and go on.
 
 ## Version History
+- **v2.12.0** (Dec 29, 2026) — **FFT changes the look, never a word.** **2.5 Scientific Typography** sets italics and subscripts (JP also: the sign after CD4 / CD8 plain, table text black, a count of semicolons) and no longer rewrites citations, ranges, units, "ug" or Greek letters. **3.3 Link Sections** (JP) gives the link and the colours to a section reference that is in the partner's form; one typed in another form is left as typed and listed with the form it should read. Japanese reference lists are no longer rewritten by an FFT script. All of these are changes to the words: they are made at the translation stage (the Regulatory Translator), where they are checked against the source. A file sent for formatting only keeps its words. Settings: the **Speed (beta)** switch is gone (the rules it ran have left the pane). The Document check still reports a reference list or a section reference that is not in the form. US and EU files: 2.5 and Link Sections work as before.
 - **v2.11.0** (Dec 21, 2026) — **Japanese section references follow the partner's confirmed form.** A section of the document itself stays "2.7.3.4.1項" and its number becomes a blue link; another document of Modules 1–3 is written [M2.7.2.3.2.3.1] with M and the number in blue and the brackets in black; a document of Module 4 or 5 is written M5.3.5.1 in black without brackets. **3.3 Link Sections** writes this in running text (tracked); table cells are counted, listed by the Document check and written by the tool team's script as tracked changes. **Figure captions** in Japanese files stand directly under the figure, in front of source and note lines. **Document check**: new warnings for section references not in the form, blue text without a link, author–year citations that are not links, figure captions above their figure, links into tracked insertions, hand-set bold on a heading. US and EU files: Link Sections is unchanged.
 - **v2.10.15** (Dec 16, 2026) — **Automatic formatting run by the tool team** (US files): words that a reviewer deleted with Track Changes right behind a table or figure number now stay in the file as a deletion, so Reject brings them back. Before, they disappeared while the visible text was right. Nothing changed in the pane.
 - **v2.10.14** (Dec 15, 2026) — **Automatic formatting run by the tool team** (US and Japanese files): the page numbers in the table of contents and the lists of tables and figures are now set as the very last step and compared with the printed pages. Before, they could be one to three pages off. Nothing changed in the pane: after your own edits, use 3.4 or Update All Fields as before.
